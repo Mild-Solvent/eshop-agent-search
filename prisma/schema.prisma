@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Agent login credentials for different e-shops
+  agentCredentials AgentCredential[]
+  chatSessions     ChatSession[]
+
+  @@map("users")
+}
+
+model AgentCredential {
+  id       String @id @default(cuid())
+  userId   String
+  eshop    String // e.g., "macma.sk", "anatex.sk", etc.
+  username String
+  password String // encrypted
+  isActive Boolean @default(true)
+  lastLogin DateTime?
+  loginStatus String @default("pending") // pending, success, failed
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eshop])
+  @@map("agent_credentials")
+}
+
+model ChatSession {
+  id        String   @id @default(cuid())
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@map("chat_sessions")
+}
+
+model Message {
+  id            String   @id @default(cuid())
+  sessionId     String
+  role          String   // user, assistant, system
+  content       String
+  attachments   String?  // JSON array of file paths
+  createdAt     DateTime @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+}
+
+model UploadedFile {
+  id        String   @id @default(cuid())
+  filename  String
+  originalName String
+  mimeType  String
+  size      Int
+  path      String
+  createdAt DateTime @default(now())
+
+  @@map("uploaded_files")
+}

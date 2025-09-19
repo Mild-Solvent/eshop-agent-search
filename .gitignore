@@ -1,0 +1,47 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log*
+lerna-debug.log*
+.pnpm-debug.log*
+build.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+Thumbs.db
+
+# Local env files
+.env
+.env.*
+!.env.example
+!.env.production
+
+# Database files
+*.db
+*.db-journal
+dev.db
+production.db
+prisma/migrations/dev.db*
+
+# File uploads
+uploads/*
+!uploads/.gitkeep
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
